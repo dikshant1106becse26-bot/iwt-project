@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+<style>
+    body {
+        background-color: beige;
+        font-family: Arial;
+    }
+    header {
+        background-color: brown;
+        color: white;
+        padding: 15px;
+    }
+    nav {
+        background-color: grey;
+        padding: 12px;
+    }
+    nav a {
+        margin: 12px;
+        color: darkblue;
+    }
+    h2 {
+        color: brown;
+    }
+    .box {
+        background-color: white;
+        padding: 15px;
+        margin: 15px;
+    }
+    .about {
+        font-size: 16px;
+        line-height: 1.6;
+        text-align: left;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>Library Management System</h1>
+    <p>Welcome to Our College Library</p>
+</header>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#books">Available Books</a>
+    <a href="#services">Services</a>
+    <a href="#rules">Rules</a>
+</nav>
+<div class="box" id="home">
+    <h2>Welcome</h2>
+<p>Welcome to our online library management system.</p>
+<p>Students can check available books and get information about issuing books.</p>
+</div>
+<div class="box" id="about">
+    <h2>About Library</h2>
+<p class="about">
+    Our college library provides different types of books for students.
+    Students can use this website to check available books and get
+    information about the library. This system helps students to
+    know about book availability and library services.
+</p>
+</div>
+<div class="box" id="books">
+    <h2>Available Books</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Book Name</th>
+        <th>Author</th>
+        <th>Availability</th>
+    </tr>
+    <tr>
+        <td>Introduction to C Programming</td>
+        <td>MR. TEJPAL SHARMA</td>
+        <td>Available</td>
+    </tr>
+    <tr>
+        <td>HTML and CSS</td>
+        <td>MRS. CHETNA KAUSHAL</td>
+        <td>Available</td>
+    </tr>
+    <tr>
+        <td>LAC and MATHS</td>
+        <td>MS. PRIYANKA</td>
+        <td>Not Available</td>
+    </tr>
+</table>
+</div>
+<div class="box" id="services">
+    <h2>Library Services</h2>
+<ul>
+    <li>Book issuing</li>
+    <li>Book returning</li>
+    <li>Checking book availability</li>
+    <li>Student library information</li>
+    <li>Book issue reminders</li>
+</ul>
+</div>
+<div class="box" id="rules">
+    <h2>Library Rules</h2>
+<ol>
+    <li>Students must provide their correct details.</li>
+    <li>A book can be issued for 7 days.</li>
+    <li>Books should be returned on time.</li>
+    <li>A fine of Rs. 5 per day will be charged for late returns.</li>
+    <li>Students should take care of library books.</li>
+</ol>
+</div>
+<div class="box" id="issue">
+    <h2>Student Book Issue Details</h2>
+<form>
+    <label>Student Name:</label><br>
+    <input type="text" placeholder="Enter your name" required>
+    <br><br>
+    <label>Roll Number:</label><br>
+    <input type="text" placeholder="Enter your roll number" required>
+    <br><br>
+    <label>Branch:</label><br>
+    <input type="text" placeholder="Enter your branch" required>
+    <br><br>
+    <label>Book Name:</label><br>
+    <input type="text" placeholder="Enter book name" required>
+    <br><br>
+    <label>Issue Date:</label><br>
+    <input type="date" required>
+    <br><br>
+    <label>Return Date:</label><br>
+    <input type="date" required>
+    <br><br>
+    <p>Issue Duration: 7 Days</p>
+    <p>Late Return Fine: Rs. 5 per day</p>
+    <button type="submit">Submit</button>
+</form>
+</div>
+<div class="box">
+    <h2>Notifications and Reminders</h2>
+<p>Students should return their books within 7 days.</p>
+<p>Reminders can be provided before the return date.</p>
+<p>Book availability can be updated when a book is issued or returned.</p>
+</div>
+<footer>
+    <p>Library Management System</p>
+    <p>College Library</p>
+</footer>
+</body>
+</html>
