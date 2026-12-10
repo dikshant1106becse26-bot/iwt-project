@@ -2,23 +2,36 @@
 <html>
 <head>
     <title>Library Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
     body {
         background-color: beige;
         font-family: Arial;
+        margin: 0;
     }
     header {
         background-color: brown;
         color: white;
         padding: 15px;
+        text-align: center;
     }
     nav {
         background-color: grey;
         padding: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
     }
     nav a {
         margin: 12px;
         color: darkblue;
+        text-decoration: none;
+    }
+    nav a:hover {
+        color: white;
+        background-color: brown;
+        padding: 5px;
     }
     h2 {
         color: brown;
@@ -27,11 +40,51 @@
         background-color: white;
         padding: 15px;
         margin: 15px;
+        border-radius: 8px;
     }
     .about {
         font-size: 16px;
         line-height: 1.6;
         text-align: left;
+    }
+    .headline {
+        background-color: lightyellow;
+        color: brown;
+        padding: 12px;
+        font-weight: bold;
+        font-size: 16px;
+        overflow: hidden;
+    }
+    .available {
+        color: green;
+    }
+    .notavailable {
+        color: red;
+    }
+    .notice {
+        background-color: lightyellow;
+        padding: 10px;
+        border-left: 5px solid orange;
+    }
+    .card {
+        margin-bottom: 15px;
+    }
+    .card-title {
+        color: brown;
+    }
+    .btn-library {
+        background-color: brown;
+        color: white;
+    }
+    .btn-library:hover {
+        background-color: darkred;
+        color: white;
+    }
+    footer {
+        background-color: brown;
+        color: white;
+        text-align: center;
+        padding: 10px;
     }
 </style>
 </head>
@@ -39,6 +92,7 @@
 <header>
     <h1>Library Management System</h1>
     <p>Welcome to Our College Library</p>
+    <p>Read More | Learn More | Grow More</p>
 </header>
 <nav>
     <a href="#home">Home</a>
@@ -46,14 +100,32 @@
     <a href="#books">Available Books</a>
     <a href="#services">Services</a>
     <a href="#rules">Rules</a>
+    <a href="#issue">Issue Book</a>
 </nav>
+<div class="headline">
+    <marquee direction="left" scrollamount="2" scrolldelay="30">
+        📢 Library Notice: Return your books within 7 days.
+       
+        📚 New Books are available in the library.
+        
+        ⚠️ Late Return Fine: Rs. 5 per day.
+        
+        📖 Students can check book availability online.
+        
+        📝 Submit your book issue details through our website.
+    </marquee>
+</div>
 <div class="box" id="home">
-    <h2>Welcome</h2>
+<h2>Welcome</h2>
 <p>Welcome to our online library management system.</p>
 <p>Students can check available books and get information about issuing books.</p>
+<p>Our library provides a good environment for learning and reading.</p>
+<div class="alert alert-warning">
+    <b>Library Notice:</b> Students are requested to return their books on time.
+</div>
 </div>
 <div class="box" id="about">
-    <h2>About Library</h2>
+<h2>About Library</h2>
 <p class="about">
     Our college library provides different types of books for students.
     Students can use this website to check available books and get
@@ -62,85 +134,159 @@
 </p>
 </div>
 <div class="box" id="books">
-    <h2>Available Books</h2>
-<table border="1" cellpadding="10">
-    <tr>
-        <th>Book Name</th>
-        <th>Author</th>
-        <th>Availability</th>
-    </tr>
-    <tr>
-        <td>Introduction to C Programming</td>
-        <td>MR. TEJPAL SHARMA</td>
-        <td>Available</td>
-    </tr>
-    <tr>
-        <td>HTML and CSS</td>
-        <td>MRS. CHETNA KAUSHAL</td>
-        <td>Available</td>
-    </tr>
-    <tr>
-        <td>LAC and MATHS</td>
-        <td>MS. PRIYANKA</td>
-        <td>Not Available</td>
-    </tr>
-</table>
+<h2>Available Books</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Introduction to C Programming</h5>
+                    <p class="card-text">Author: MR. TEJPAL SHARMA</p>
+                    <span class="badge bg-success">Available</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">HTML and CSS</h5>
+                    <p class="card-text">Author: MRS. CHETNA KAUSHAL</p>
+                    <span class="badge bg-success">Available</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">LAC and MATHS</h5>
+                    <p class="card-text">Author: MS. PRIYANKA</p>
+                    <span class="badge bg-danger">Not Available</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<div class="box">
+<h2>Library Book Statistics</h2>
+<p>Total Books: 3</p>
+<p>Available Books: 2</p>
+<p>Issued Books: 1</p>
+<div class="progress">
+    <div class="progress-bar bg-success" style="width: 67%">
+        67% Available
+    </div>
+</div>
 </div>
 <div class="box" id="services">
-    <h2>Library Services</h2>
-<ul>
-    <li>Book issuing</li>
-    <li>Book returning</li>
-    <li>Checking book availability</li>
-    <li>Student library information</li>
-    <li>Book issue reminders</li>
-</ul>
+<h2>Library Services</h2>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="alert alert-info">
+                <h5>Book Issuing</h5>
+                <p>Students can request books from the library.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="alert alert-success">
+                <h5>Book Returning</h5>
+                <p>Students can return books within the given time.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="alert alert-warning">
+                <h5>Book Availability</h5>
+                <p>Students can check available books online.</p>
+            </div>
+        </div>
+    </div>
+</div>
 </div>
 <div class="box" id="rules">
-    <h2>Library Rules</h2>
-<ol>
-    <li>Students must provide their correct details.</li>
-    <li>A book can be issued for 7 days.</li>
-    <li>Books should be returned on time.</li>
-    <li>A fine of Rs. 5 per day will be charged for late returns.</li>
-    <li>Students should take care of library books.</li>
-</ol>
+<h2>Library Rules</h2>
+<div class="accordion" id="libraryRules">
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#rule1">
+                Book Issue Rules
+            </button>
+        </h2>
+        <div id="rule1" class="accordion-collapse collapse show" data-bs-parent="#libraryRules">
+            <div class="accordion-body">
+                Students must provide their correct details.
+                A book can be issued for 7 days.
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule2">
+                Book Returning Rules
+            </button>
+        </h2>
+        <div id="rule2" class="accordion-collapse collapse" data-bs-parent="#libraryRules">
+            <div class="accordion-body">
+                Books should be returned on time.
+                Students should take care of library books.
+            </div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule3">
+                Late Fine Information
+            </button>
+        </h2>
+        <div id="rule3" class="accordion-collapse collapse" data-bs-parent="#libraryRules">
+            <div class="accordion-body">
+                A fine of Rs. 5 per day will be charged for late returns.
+            </div>
+        </div>
+    </div>
+</div>
 </div>
 <div class="box" id="issue">
-    <h2>Student Book Issue Details</h2>
+<h2>Student Book Issue Details</h2>
 <form>
     <label>Student Name:</label><br>
-    <input type="text" placeholder="Enter your name" required>
-    <br><br>
+    <input type="text" class="form-control" placeholder="Enter your name" required>
+    <br>
     <label>Roll Number:</label><br>
-    <input type="text" placeholder="Enter your roll number" required>
-    <br><br>
+    <input type="text" class="form-control" placeholder="Enter your roll number" required>
+    <br>
     <label>Branch:</label><br>
-    <input type="text" placeholder="Enter your branch" required>
-    <br><br>
+    <input type="text" class="form-control" placeholder="Enter your branch" required>
+    <br>
     <label>Book Name:</label><br>
-    <input type="text" placeholder="Enter book name" required>
-    <br><br>
+    <input type="text" class="form-control" placeholder="Enter book name" required>
+    <br>
     <label>Issue Date:</label><br>
-    <input type="date" required>
-    <br><br>
+    <input type="date" class="form-control" required>
+    <br>
     <label>Return Date:</label><br>
-    <input type="date" required>
-    <br><br>
+    <input type="date" class="form-control" required>
+    <br>
     <p>Issue Duration: 7 Days</p>
     <p>Late Return Fine: Rs. 5 per day</p>
-    <button type="submit">Submit</button>
+    <button type="submit" class="btn btn-library">
+        Submit
+    </button>
 </form>
 </div>
 <div class="box">
-    <h2>Notifications and Reminders</h2>
-<p>Students should return their books within 7 days.</p>
+<h2>Notifications and Reminders</h2>
+<div class="alert alert-warning">
+    Students should return their books within 7 days.
+</div>
 <p>Reminders can be provided before the return date.</p>
 <p>Book availability can be updated when a book is issued or returned.</p>
 </div>
 <footer>
-    <p>Library Management System</p>
-    <p>College Library</p>
+<p>Library Management System</p>
+<p>College Library</p>
+<p>Thank You for Visiting Our Library!</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
